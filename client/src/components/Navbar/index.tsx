@@ -23,7 +23,7 @@ export const Navbar = () => {
                     onClick={handleLogoClick}
                     className="text-2xl font-bold tracking-tight hover:text-indigo-400 transition-colors bg-transparent border-none cursor-pointer"
                 >
-                    TaskManager
+                    Gerenciador de Tarefas
                 </button>
 
                 <ul className="flex items-center gap-2 sm:gap-4 relative">
@@ -31,6 +31,7 @@ export const Navbar = () => {
                         <li className="relative">
                             <button
                                 onClick={() => setMenuOpen(!menuOpen)}
+                                data-testid="user-name"
                                 className="flex items-center gap-2 px-4 py-2 bg-slate-800 rounded-md hover:bg-slate-700 transition text-sm font-medium"
                             >
                                 {user?.name}
@@ -55,6 +56,7 @@ export const Navbar = () => {
                                                 logout();
                                                 setMenuOpen(false);
                                             }}
+                                            data-testid="logout-button"
                                             className="flex items-center gap-2 w-full text-left px-4 py-2 hover:bg-slate-700 transition"
                                         >
                                             <LogOut className="w-4 h-4" />

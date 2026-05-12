@@ -5,7 +5,7 @@ export const Home = () => {
         <div className="flex min-h-[calc(100vh-68px)] items-center justify-center bg-slate-900 px-6 sm:px-8">
             <div className="text-center max-w-xl w-full">
                 <h1 className="text-5xl sm:text-6xl font-extrabold text-white mb-6 leading-tight tracking-tight">
-                    Bem-vindo ao <span className="text-indigo-400">TaskManager</span>
+                    Bem-vindo ao <span className="text-indigo-400">Gerenciador de Tarefas</span>
                 </h1>
                 <p className="text-slate-400 text-lg mb-10">
                     Organize suas tarefas com eficiência e aumente sua produtividade.

@@ -65,6 +65,7 @@ export const CreateTask = () => {
                             onChange={(e) => setTitle(e.target.value)}
                             required
                             placeholder="Digite o título da tarefa"
+                            data-testid="title-input"
                             className="w-full px-4 py-2 rounded-lg bg-slate-700 text-white border border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-600"
                         />
                     </div>
@@ -80,6 +81,7 @@ export const CreateTask = () => {
                             onChange={(e) => setDescription(e.target.value)}
                             rows={4}
                             placeholder="Descreva os detalhes da tarefa (opcional)"
+                            data-testid="description-input"
                             className="w-full px-4 py-2 rounded-lg bg-slate-700 text-white border border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-600 resize-none"
                         />
                     </div>
@@ -94,6 +96,7 @@ export const CreateTask = () => {
                             type="date"
                             value={dueDate}
                             onChange={(e) => setDueDate(e.target.value)}
+                            data-testid="duedate-input"
                             className="w-full px-4 py-2 rounded-lg bg-slate-700 text-white border border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-600"
                         />
                     </div>
@@ -111,6 +114,7 @@ export const CreateTask = () => {
                                 onChange={(e) =>
                                     setPriority(e.target.value as 'low' | 'medium' | 'high')
                                 }
+                                data-testid="priority-select"
                                 className="flex-1 px-4 py-2 rounded-lg bg-slate-700 text-white border border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-600"
                             >
                                 <option value="low">Baixa</option>
@@ -122,6 +126,7 @@ export const CreateTask = () => {
 
                     <button
                         type="submit"
+                        data-testid="submit-button"
                         className="w-full px-4 py-2 bg-gradient-to-r from-indigo-700 to-indigo-900 rounded-lg hover:brightness-110 transition text-white font-medium"
                     >
                         Criar Tarefa

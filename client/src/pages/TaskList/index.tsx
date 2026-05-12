@@ -70,9 +70,9 @@ export const TaskList = () => {
                 </Link>
             </div>
 
-            <div className="max-w-4xl mx-auto space-y-6">
+            <div className="max-w-4xl mx-auto space-y-6" data-testid="task-list">
                 {tasks.length === 0 ? (
-                    <p className="text-center text-slate-400 text-lg">
+                    <p className="text-center text-slate-400 text-lg" data-testid="empty-state">
                         Nenhuma tarefa encontrada. Crie sua primeira tarefa!
                     </p>
                 ) : (

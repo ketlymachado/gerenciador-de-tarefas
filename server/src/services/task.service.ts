@@ -2,6 +2,7 @@ import { InvalidTaskNameError } from '../errors/task/InvalidTaskNameError';
 import { TaskNotFoundError } from '../errors/task/TaskNotFoundError';
 import { prisma } from '../utils/prisma';
 
+
 export class TaskService {
     static async createTask(
         userId: number,
@@ -67,6 +68,12 @@ export class TaskService {
             priority?: string;
         },
     ) {
+        if (data.title !== undefined && /^\d/.test(data.title)) {
+            throw new InvalidTaskNameError();
+        }
+
+        await TaskService.getTaskById(userId, id);
+
         const updatedTask = await prisma.task.update({
             where: { id, userId },
             data: {
@@ -82,6 +89,8 @@ export class TaskService {
     }
 
     static async deleteTask(userId: number, id: number) {
+        await TaskService.getTaskById(userId, id);
+
         await prisma.task.delete({
             where: { id, userId },
         });

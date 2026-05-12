@@ -63,7 +63,7 @@ export const TaskDetail = () => {
     return (
         <div className="flex min-h-[calc(100vh-68px)] items-center justify-center bg-slate-900 px-6 py-10">
             <div className="w-full max-w-3xl bg-slate-950 rounded-2xl p-8 shadow-lg text-white">
-                <h2 className="text-3xl font-bold text-indigo-300 mb-6">{task.title}</h2>
+                <h2 className="text-3xl font-bold text-indigo-300 mb-6" data-testid="task-title">{task.title}</h2>
 
                 {task.description && (
                     <p className="text-slate-300 mb-8 text-lg whitespace-pre-wrap">
@@ -72,7 +72,7 @@ export const TaskDetail = () => {
                 )}
 
                 <div className="space-y-5 text-slate-400 text-sm mb-8">
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3" data-testid="task-status">
                         {task.completed ? (
                             <>
                                 <CheckCircle size={20} className="text-green-400" />
@@ -86,7 +86,7 @@ export const TaskDetail = () => {
                         )}
                     </div>
 
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3" data-testid="task-priority">
                         <Flag size={20} className={getPriorityColor(task.priority)} />
                         <span className={`${getPriorityColor(task.priority)} font-semibold`}>
                             Prioridade: {getPriorityLabel(task.priority)}
@@ -94,7 +94,7 @@ export const TaskDetail = () => {
                     </div>
 
                     {task.dueDate && (
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-3" data-testid="task-due-date">
                             <CalendarDays size={20} />
                             <span>Prazo: {new Date(task.dueDate).toLocaleDateString('pt-BR')}</span>
                         </div>
@@ -104,12 +104,14 @@ export const TaskDetail = () => {
                 <div className="flex gap-6">
                     <button
                         onClick={() => navigate(`/tasks/${id}/edit`)}
+                        data-testid="edit-button"
                         className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-3 rounded-lg transition font-semibold"
                     >
                         <Pencil size={18} /> Editar
                     </button>
                     <button
                         onClick={handleDelete}
+                        data-testid="delete-button"
                         className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-5 py-3 rounded-lg transition font-semibold"
                     >
                         <Trash2 size={18} /> Excluir
@@ -117,7 +119,7 @@ export const TaskDetail = () => {
                 </div>
 
                 {error && (
-                    <p className="mt-6 text-red-400 font-semibold text-center text-sm">{error}</p>
+                    <p className="mt-6 text-red-400 font-semibold text-center text-sm" data-testid="error-message">{error}</p>
                 )}
             </div>
         </div>

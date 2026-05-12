@@ -9,7 +9,7 @@ export const login = async (email: string, password: string): Promise<AuthRespon
 
         return response.data;
     } catch (error) {
-        console.error('Login error:', error);
+        console.error('Erro no login:', error);
         throw error;
     }
 };
@@ -24,7 +24,7 @@ export const register = async (
 
         return response.data;
     } catch (error) {
-        console.error('Registration error:', error);
+        console.error('Erro no cadastro:', error);
         throw error;
     }
 };
@@ -37,7 +37,7 @@ export const getCurrentUser = async (token: string): Promise<AuthResponse['user'
 
         return response.data;
     } catch (error) {
-        console.error('Get user error:', error);
+        console.error('Erro ao buscar usuário:', error);
         throw error;
     }
 };
@@ -52,7 +52,7 @@ export const validateToken = async (token: string): Promise<User> => {
 
         return response.data.user;
     } catch (error) {
-        console.error('Token validation error:', error);
+        console.error('Erro ao validar token:', error);
         throw error;
     }
 };
@@ -71,7 +71,7 @@ export const refreshToken = async (oldToken: string): Promise<string> => {
 
         return response.data.token;
     } catch (error) {
-        console.error('Error refreshing token', error);
+        console.error('Erro ao renovar token:', error);
         throw error;
     }
 };

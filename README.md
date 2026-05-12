@@ -1,147 +1,87 @@
-# Gerenciador de Tarefas - Projeto de Qualidade e Teste de Software
+# Gerenciador de Tarefas — Projeto de Qualidade e Teste de Software
 
-Este projeto é um gerenciador de tarefas simples, desenvolvido para ilustrar conceitos de qualidade e teste de software.
+Gerenciador de tarefas para as aulas práticas da disciplina de Qualidade e Teste de Software.
 
-O backend é implementado em **TypeScript** com **Prisma** e **SQLite** para banco de dados. O frontend usa **React** com **Vite**. A arquitetura é monolítica, organizada em duas pastas principais: `server` e `client`.
+## Stack
 
----
-
-## Estrutura do projeto
-
-`/server` - Backend (TypeScript, Prisma, SQLite)
-
-`/client` - Frontend (React, Vite)
-
----
-
-## Tecnologias usadas
-
-- Backend:
-    - TypeScript
-    - Prisma ORM
-    - SQLite (banco de dados)
-- Frontend:
-    - TypeScript
-    - React
-    - Vite (bundler e dev server)
-
----
+- **Backend:** TypeScript, Express, Prisma, SQLite
+- **Frontend:** React, Vite, Tailwind CSS
 
 ## Pré-requisitos
 
-- [Node.js](https://nodejs.org/pt) (versão 20 ou superior)
-- `npm` ou `yarn`
+- Node.js 20+
+- npm
 
----
-
-## Como executar o projeto
-
-### 1. Clone o repositório
+## Setup
 
 ```bash
-git clone https://github.com/ketlymachado/qtsw-task-manager
-```
-
-### 2. Acesse o repositório
-
-```bash
-cd qtsw-task-manager
-```
-
-### 3. Instale as dependências
-
-```bash
+# 1. Clone e instale as dependências
+git clone https://github.com/ketlymachado/gerenciador-de-tarefas.git
+cd gerenciador-de-tarefas
 npm install
-```
+cd server && npm install && cd ..
+cd client && npm install && cd ..
 
-### 4. Crie as variáveis de ambiente
-
-```bash
+# 2. Configure as variáveis de ambiente
 cp .env.example .env
-```
+cp server/.env.example server/.env
 
-### 5. Inicialize o banco e gere o cliente Prisma:
-
-```bash
+# 3. Crie o banco de dados
 npm run prisma:generate
-```
-
-### 6. Rode as migrações:
-
-```bash
 npm run prisma:migrate
-```
 
-### 7. Acesse o diretório do backend
-
-```bash
-cd server
-```
-
-### 8. Crie as variáveis de ambiente
-
-```bash
-cp .env.example .env
-```
-
-### 9. Instale as dependências
-
-```bash
-npm install
-```
-
-### 10. Acesse o diretório do frontend
-
-```bash
-cd ../client
-```
-
-### 11. Instale as dependências
-
-```bash
-npm install
-```
-
-### 12. Acesse o diretório principal
-
-```bash
-cd ..
-```
-
-### 13. Rode a aplicação
-
-```bash
+# 4. Inicie o projeto
 npm run dev
 ```
 
-![image](https://github.com/user-attachments/assets/89d266cc-7aa0-442d-8649-a906339075d4)
+O servidor roda em `http://localhost:5000` e o cliente em `http://localhost:5173`.
 
-### 14. Rode os testes [OPCIONAL]
+## Testes
 
-#### Testes de unidade (back-end)
+### Testes unitários e de integração (Jest + Supertest)
 
 ```bash
-# Devemos estar na pasta `server`
-npm run test:unit
+cd server
+
+npm test                  # todos os testes
+npm run test:unit         # apenas testes unitários
+npm run test:integration  # apenas testes de integração
+npm run coverage          # cobertura de código
 ```
 
-#### Testes de integração (back-end)
+### Testes E2E (Cypress)
 
 ```bash
-# Devemos estar na pasta `server`
-npm run test:integration
+npm run migrate:test      # prepara banco de dados de teste
+npm run test:e2e:open     # abre o Cypress interativo
+npm run test:e2e:run      # executa em modo headless (CI)
 ```
 
-#### Testes de unidade (front-end)
+### Testes de performance (k6)
 
 ```bash
-# Devemos estar na pasta `client`
-npm run test
+k6 run tests/k6/<arquivo>.js
 ```
 
-#### Testes de sistema/e2e
+### Testes keyword-driven (Robot Framework)
 
 ```bash
-# Devemos estar na pasta raiz
-npm run test:e2e
+robot tests/robot/
+```
+
+## Estrutura
+
+```
+gerenciador-de-tarefas/
+├── client/          # Interface web (React + Vite)
+├── server/          # API REST (Express + Prisma)
+│   └── src/
+│       ├── tests/   # Testes Jest e Supertest (aula 14)
+│       └── utils/   # Funções puras para exercícios unitários
+├── cypress/         # Testes E2E (aula 15)
+├── prisma/          # Schema do banco de dados
+├── tests/
+│   ├── k6/          # Testes de carga (aula 16)
+│   └── robot/       # Testes keyword-driven (aula 16)
+└── docs/            # Guias das aulas práticas
 ```

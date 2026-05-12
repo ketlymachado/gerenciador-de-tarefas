@@ -31,7 +31,7 @@ export const Login = () => {
                 <h2 className="text-3xl font-bold text-center mb-6">Entrar</h2>
 
                 {error && (
-                    <p className="error-message mb-4 text-red-400 text-sm text-center">{error}</p>
+                    <p className="error-message mb-4 text-red-400 text-sm text-center" data-testid="error-message">{error}</p>
                 )}
 
                 <form onSubmit={handleSubmit} className="space-y-4" data-testid="login-form">
@@ -45,6 +45,7 @@ export const Login = () => {
                             onChange={(e) => setEmail(e.target.value)}
                             required
                             disabled={loading}
+                            data-testid="email-input"
                             className="w-full px-4 py-2 rounded-lg bg-slate-700 text-white border border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-600 disabled:bg-slate-800 disabled:text-slate-400 disabled:border-slate-600 disabled:cursor-not-allowed"
                         />
                     </div>
@@ -58,6 +59,7 @@ export const Login = () => {
                             onChange={(e) => setPassword(e.target.value)}
                             required
                             disabled={loading}
+                            data-testid="password-input"
                             className="w-full px-4 py-2 rounded-lg bg-slate-700 text-white border border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-600 disabled:bg-slate-800 disabled:text-slate-400 disabled:border-slate-600 disabled:cursor-not-allowed"
                         />
                     </div>
@@ -67,6 +69,7 @@ export const Login = () => {
                             !loading ? 'cursor-pointer' : 'cursor-not-allowed opacity-60'
                         } flex justify-center items-center`}
                         disabled={loading}
+                        data-testid="login-button"
                     >
                         {loading ? (
                             <svg

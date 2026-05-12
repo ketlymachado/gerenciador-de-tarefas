@@ -12,6 +12,7 @@ const formatDate = (dateString?: string) => {
 export const TaskCard = ({ task }: { task: Task }) => (
     <div
         key={task.id}
+        data-testid={`task-card-${task.id}`}
         className="bg-slate-800 p-6 rounded-2xl shadow-md hover:shadow-lg hover:bg-slate-700 transition border border-slate-700"
     >
         <div className="flex justify-between items-start mb-4">

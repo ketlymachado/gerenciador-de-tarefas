@@ -84,13 +84,13 @@ export const EditTask = () => {
                 </h2>
 
                 {error && (
-                    <div className="mb-4 flex items-center gap-2 text-red-400 bg-red-900 p-3 rounded-md">
+                    <div className="mb-4 flex items-center gap-2 text-red-400 bg-red-900 p-3 rounded-md" data-testid="error-message">
                         <AlertTriangle size={18} />
                         <span>{error}</span>
                     </div>
                 )}
 
-                <form onSubmit={handleSubmit} className="space-y-5">
+                <form onSubmit={handleSubmit} className="space-y-5" data-testid="task-form">
                     <div>
                         <label htmlFor="title" className="block text-sm font-medium mb-1">
                             Título
@@ -102,6 +102,7 @@ export const EditTask = () => {
                             onChange={(e) => setTitle(e.target.value)}
                             placeholder="Digite o título da tarefa"
                             required
+                            data-testid="title-input"
                             className="w-full px-4 py-2 rounded-lg bg-slate-700 text-white border border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-600"
                         />
                     </div>
@@ -116,6 +117,7 @@ export const EditTask = () => {
                             onChange={(e) => setDescription(e.target.value)}
                             placeholder="Detalhes da tarefa (opcional)"
                             rows={4}
+                            data-testid="description-input"
                             className="w-full px-4 py-2 rounded-lg bg-slate-700 text-white border border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-600 resize-none"
                         />
                     </div>
@@ -129,6 +131,7 @@ export const EditTask = () => {
                             type="date"
                             value={dueDate}
                             onChange={(e) => setDueDate(e.target.value)}
+                            data-testid="duedate-input"
                             className="w-full px-4 py-2 rounded-lg bg-slate-700 text-white border border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-600"
                         />
                     </div>
@@ -145,6 +148,7 @@ export const EditTask = () => {
                                 onChange={(e) =>
                                     setPriority(e.target.value as 'low' | 'medium' | 'high')
                                 }
+                                data-testid="priority-select"
                                 className="flex-1 px-4 py-2 rounded-lg bg-slate-700 text-white border border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-600"
                             >
                                 <option value="low">Baixa</option>
@@ -160,6 +164,7 @@ export const EditTask = () => {
                             type="checkbox"
                             checked={completed}
                             onChange={(e) => setCompleted(e.target.checked)}
+                            data-testid="completed-checkbox"
                             className="w-5 h-5 accent-indigo-600"
                         />
                         <label htmlFor="completed" className="font-medium">
@@ -169,6 +174,7 @@ export const EditTask = () => {
 
                     <button
                         type="submit"
+                        data-testid="submit-button"
                         className="w-full px-4 py-2 bg-gradient-to-r from-indigo-700 to-indigo-900 rounded-lg hover:brightness-110 transition text-white font-medium"
                     >
                         Atualizar Tarefa

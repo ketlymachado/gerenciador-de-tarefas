@@ -46,5 +46,16 @@ dist-ssr/
 # TypeScript cache
 *.tsbuildinfo
 
-# testing
+# Resultados de teste
 coverage/
+server/coverage/
+cypress/screenshots/
+cypress/videos/
+
+# Robot Framework
+tests/robot/output/
+tests/robot/*.html
+tests/robot/*.xml
+
+# k6
+tests/k6/*.json

@@ -33,10 +33,10 @@ export const Register = () => {
             <div className="w-full max-w-md bg-slate-950 text-white p-8 rounded-2xl shadow-lg">
                 <h2 className="text-3xl font-bold text-center mb-6">Criar conta</h2>
 
-                {error && <p className="mb-4 text-red-400 text-sm text-center">{error}</p>}
+                {error && <p className="mb-4 text-red-400 text-sm text-center" data-testid="error-message">{error}</p>}
 
                 {success && (
-                    <div className="mb-4 flex items-center justify-center space-x-2 bg-green-700 bg-opacity-80 rounded-md p-3">
+                    <div className="mb-4 flex items-center justify-center space-x-2 bg-green-700 bg-opacity-80 rounded-md p-3" data-testid="success-message">
                         <svg
                             className="w-5 h-5 text-green-300"
                             fill="none"
@@ -57,7 +57,7 @@ export const Register = () => {
                     </div>
                 )}
 
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form onSubmit={handleSubmit} className="space-y-4" data-testid="register-form">
                     <div>
                         <label className="block text-sm font-medium mb-1">Nome</label>
                         <input
@@ -67,6 +67,7 @@ export const Register = () => {
                             onChange={(e) => setName(e.target.value)}
                             required
                             disabled={success}
+                            data-testid="name-input"
                             className="w-full px-4 py-2 rounded-lg bg-slate-700 text-white border border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-600 disabled:bg-slate-800 disabled:text-slate-400 disabled:border-slate-600 disabled:cursor-not-allowed"
                         />
                     </div>
@@ -79,6 +80,7 @@ export const Register = () => {
                             onChange={(e) => setEmail(e.target.value)}
                             required
                             disabled={success}
+                            data-testid="email-input"
                             className="w-full px-4 py-2 rounded-lg bg-slate-700 text-white border border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-600 disabled:bg-slate-800 disabled:text-slate-400 disabled:border-slate-600 disabled:cursor-not-allowed"
                         />
                     </div>
@@ -91,6 +93,7 @@ export const Register = () => {
                             onChange={(e) => setPassword(e.target.value)}
                             required
                             disabled={success}
+                            data-testid="password-input"
                             className="w-full px-4 py-2 rounded-lg bg-slate-700 text-white border border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-600 disabled:bg-slate-800 disabled:text-slate-400 disabled:border-slate-600 disabled:cursor-not-allowed"
                         />
                     </div>
@@ -100,6 +103,7 @@ export const Register = () => {
                             !success ? 'cursor-pointer' : 'cursor-not-allowed opacity-60'
                         } flex justify-center items-center`}
                         disabled={success}
+                        data-testid="register-button"
                     >
                         {success ? (
                             <>
